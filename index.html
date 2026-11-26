@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otti Caffe – cafenea în Săcălaz</title>
+<meta name="description" content="Otti Caffe, Strada Doinei 6, Săcălaz: cafea, cocktailuri și deserturi. Rezervări pe WhatsApp.">
+<meta name="theme-color" content="#A4B2A5">
+<meta property="og:title" content="Otti Caffe – Săcălaz">
+<meta property="og:description" content="Cafea, cocktailuri și deserturi. Rezervări pe WhatsApp.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EC; --paper:#FFFDF8; --sage:#A4B2A5; --sage-l:#E6ECE5; --sage-d:#6E8271;
+    --deep:#33413A; --ink:#2B332E; --muted:#5B675F; --line:#E2DED2; --coffee:#7B5A43; --milk:#FFF9ED;
+    --round:'Comfortaa', 'Nunito', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+  a{color:var(--sage-d)} a:hover{color:var(--deep)}
+  h1,h2,h3{font-family:var(--round);margin:0;line-height:1.1}
+  :focus-visible{outline:3px solid var(--coffee);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .section{padding:96px 0}
+  .kicker{margin:0 0 10px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d)}
+  h2{font-size:clamp(34px,4.4vw,52px);font-weight:700;margin-bottom:14px;text-wrap:balance}
+  .lead{color:var(--muted);max-width:600px;margin:0 0 42px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--deep);color:#fff;font:700 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+  .btn:hover{background:#25302A;color:#fff;transform:translateY(-2px)}
+  .btn.light{background:var(--milk);color:var(--deep)}
+  .btn.light:hover{background:#fff;color:var(--deep)}
+  .btn.line{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+  .btn.line:hover{background:var(--deep);color:#fff}
+
+  /* antet */
+  header{position:sticky;top:0;z-index:30;background:rgba(251,246,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-color:var(--line)}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
+  .brand img{width:48px;height:48px;border-radius:50%;display:block}
+  .brand b{font-family:var(--round);font-size:24px;font-weight:700}
+  .brand span{font-size:14px;color:var(--muted);margin-left:2px}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--ink);text-decoration:none;font-weight:600}
+  nav a:hover{color:var(--sage-d)}
+  nav .btn{min-height:44px;padding:0 20px}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--deep);cursor:pointer;align-items:center;justify-content:center}
+  @media (max-width:860px){
+    .menu-btn{display:inline-flex}
+    nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 24px 20px}
+    nav.open{display:flex}
+    nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+    nav .btn{margin-top:14px;border:0}
+  }
+
+  /* hero */
+  .hero{background:var(--sage);position:relative;overflow:hidden}
+  .hero-in{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:70px 24px 90px}
+  .hero-text{flex:1 1 480px}
+  .status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,253,248,.55);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--deep);margin-bottom:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#B9A48D}
+  .dot.on{background:#2F8F55;box-shadow:0 0 0 4px rgba(47,143,85,.2)}
+  .hero h1{font-size:clamp(54px,9vw,112px);font-weight:700;color:var(--deep);letter-spacing:-.02em}
+  .hero h1 small{display:block;font-size:.3em;font-weight:600;letter-spacing:.02em;margin-top:8px;color:var(--ink)}
+  .hero p.sub{font-size:19px;max-width:470px;margin:22px 0 34px;color:var(--ink)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-art{flex:1 1 340px;display:flex;justify-content:center;position:relative}
+  .cup{position:relative;width:min(400px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,253,248,.28),rgba(255,253,248,0) 62%);display:flex;align-items:center;justify-content:center}
+  .cup img{width:68%;height:auto;display:block;animation:bob 6s ease-in-out infinite}
+  .steam{position:absolute;left:50%;top:-4%;width:120px;height:110px;margin-left:-22px}
+  .steam path{fill:none;stroke:var(--milk);stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.6s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.4s}
+  @keyframes steam{0%{opacity:0;transform:translateY(16px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;height:46px;display:block;width:100%}
+
+  /* meniu */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .tab{min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer;transition:all .25s}
+  .tab:hover{border-color:var(--sage)}
+  .tab[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+  .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 56px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 36px}
+  @media (max-width:760px){.menu{grid-template-columns:1fr;padding:20px}}
+  .dish{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .dish .n{font-weight:700;font-size:18px}
+  .dish .d{display:block;color:var(--muted);font-size:15px}
+  .dish .p{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--coffee)}
+  .menu-note{color:var(--muted);font-size:14px;margin-top:14px}
+
+  /* galerie */
+  .alt{background:var(--sage-l)}
+  .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-auto-flow:dense;gap:14px}
+  .g{position:relative;overflow:hidden;border-radius:20px;background:var(--paper);border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+  .g.big{grid-column:span 2;grid-row:span 2}.g.wide{grid-column:span 2}.g.tall{grid-row:span 2}
+  .g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .g:hover img{transform:scale(1.06)}
+  .g .cap{position:absolute;left:14px;bottom:14px;background:rgba(255,253,248,.92);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--deep)}
+  .g.ph{cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:2px dashed #CCD5CB;color:var(--muted);font-size:14px}
+  .g.ph img{width:56px;height:auto;opacity:.45;filter:brightness(.55)}
+  .g.ph b{font-family:var(--round);color:var(--deep);font-size:17px}
+  @media (max-width:860px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(33,41,36,.94);display:flex;align-items:center;justify-content:center;padding:70px}
+  .lightbox[hidden]{display:none}
+  .lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+  .lightbox img{max-height:calc(100vh - 170px);max-width:100%;border-radius:12px}
+  .lightbox figcaption{color:var(--milk);font-weight:600}
+  .lb{position:absolute;width:50px;height:50px;border-radius:50%;border:0;background:var(--milk);color:var(--deep);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lb-close{top:16px;right:16px}.lb-prev{left:16px;top:50%;margin-top:-25px}.lb-next{right:16px;top:50%;margin-top:-25px}
+  @media (max-width:640px){.lightbox{padding:70px 12px 90px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}}
+
+  /* rezervare */
+  .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+  @media (max-width:860px){.res{grid-template-columns:1fr}}
+  .res-art{background:var(--deep);color:var(--milk);border-radius:28px;padding:44px 40px;position:relative;overflow:hidden}
+  .res-art h2{color:var(--milk)}
+  .res-art p{color:#D9E2D8;margin:0 0 8px}
+  .res-art img{position:absolute;right:-30px;bottom:-30px;width:200px;opacity:.12}
+  form.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  form.card .full{grid-column:1/-1}
+  @media (max-width:520px){form.card{grid-template-columns:1fr}}
+  form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:var(--muted)}
+  input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+  textarea{min-height:80px;resize:vertical}
+  .err{color:#A33B2B;font-size:14px;font-weight:600;min-height:1px}
+  .small{color:var(--muted);font-size:13px;margin:0}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;align-items:start}
+  .hours{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:12px 28px 20px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border:0}
+  .row.today{font-weight:700;color:var(--deep)}
+  .row.today span:first-child::after{content:" · azi";color:var(--sage-d);font-weight:600}
+  .map{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--sage-l)}
+  .map iframe{display:block;width:100%;height:320px;border:0;filter:saturate(.6) sepia(.15)}
+  .pin{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 4px var(--milk);pointer-events:none}
+  .pin::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--deep);animation:ping 2s ease-out infinite}
+  @keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+  .map-card{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:16px;padding:8px 16px 8px 8px;box-shadow:0 6px 20px rgba(0,0,0,.12);pointer-events:none}
+  .map-card img{width:38px;height:38px;border-radius:50%}
+  .map-card b{display:block;font-family:var(--round)}
+  .map-card span{font-size:13px;color:var(--muted)}
+  .navs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .soc a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;transition:transform .25s,border-color .25s}
+  .soc a:hover{transform:translateY(-3px);border-color:var(--sage)}
+  .soc .ic{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--milk);display:flex;align-items:center;justify-content:center}
+
+  footer{background:var(--deep);color:#C9D3C8}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:34px 24px}
+  .foot img{height:64px;width:auto}
+  .foot .mini{display:flex;gap:10px}
+  .foot .mini a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,249,237,.1);color:var(--milk);transition:background .25s}
+  .foot .mini a:hover{background:var(--sage)}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--deep);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s}
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* animații */
+  .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js [data-reveal].in{opacity:1;transform:none}
+  .js .hero-text>*{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .js .hero-text>*:nth-child(2){animation-delay:.12s}.js .hero-text>*:nth-child(3){animation-delay:.24s}.js .hero-text>*:nth-child(4){animation-delay:.36s}
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal],.js .hero-text>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+  @media (max-width:640px){.section{padding:70px 0}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap head">
+    <a class="brand" href="#acasa" aria-label="Otti Caffe – acasă"><img src="img/logo.webp" alt=""><b>otti</b><span>caffe</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="nav" aria-label="Meniu principal">
+      <a href="#meniu">Meniu</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
+      <a class="btn" href="#rezervare">Rezervă o masă</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="acasa">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Program</span></div>
+      <h1>otti caffe<small>Strada Doinei 6, Săcălaz</small></h1>
+      <p class="sub">Cafea, cocktailuri și deserturi. Deschis în fiecare zi.</p>
+      <div class="actions"><a class="btn" href="#rezervare">Rezervă o masă</a><a class="btn light" href="#meniu">Vezi meniul</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="cup">
+        <svg class="steam" viewBox="0 0 120 110"><path d="M20 100c-12-18 12-26 0-46s10-30 4-48"/><path d="M55 100c-12-18 12-26 0-46s10-30 4-48"/><path d="M90 100c-12-18 12-26 0-46s10-30 4-48"/></svg>
+        <img src="img/mark.webp" alt="">
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 480 0 720 22s480 30 720 0V46H0z" fill="#FBF6EC"/></svg>
+</section>
+
+<section class="wrap section" id="meniu">
+  <p class="kicker">Meniu</p>
+  <h2>Ce găsești la noi</h2>
+  <p class="lead">Alege categoria. Prețurile sunt în lei.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Categorii meniu"></div>
+  <div class="menu" id="menu" role="tabpanel"></div>
+</section>
+
+<section class="alt" id="galerie">
+  <div class="wrap section">
+    <p class="kicker">Galerie</p>
+    <h2>Din cafeneaua noastră</h2>
+    <p class="lead">Cafea, deserturi și colțul nostru preferat din Săcălaz.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="wrap section" id="rezervare">
+  <div class="res">
+    <div class="res-art" data-reveal>
+      <p class="kicker" style="color:#C9D3C8">Rezervare</p>
+      <h2>Rezervă o masă</h2>
+      <p>Completează formularul și ți se deschide WhatsApp cu mesajul gata scris. Noi îți confirmăm rezervarea.</p>
+      <p>Pentru grupuri mari sau evenimente, scrie-ne direct.</p>
+      <img src="img/mark.webp" alt="">
+    </div>
+    <form class="card" id="resForm" novalidate data-reveal>
+      <label class="full">Nume<input id="rName" autocomplete="name" required placeholder="Numele tău"></label>
+      <label>Data<input id="rDate" type="date" required></label>
+      <label>Ora<input id="rTime" type="time" required step="900"></label>
+      <label>Persoane<select id="rPeople"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="8+">Mai mult de 8</option></select></label>
+      <label>Ocazie<select id="rWhy"><option value="">Doar o ieșire</option><option>Zi de naștere</option><option>Întâlnire</option><option>Ieșire cu prietenii</option><option>Altceva</option></select></label>
+      <label class="full">Mențiuni<textarea id="rNote" placeholder="ex. masă afară, scaun pentru copil"></textarea></label>
+      <div class="err full" id="rErr" role="alert"></div>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <p class="small">Rezervarea e confirmată după ce îți răspundem pe WhatsApp.</p>
+        <button class="btn" type="submit">Trimite pe WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap section">
+    <p class="kicker">Contact</p>
+    <h2>Te așteptăm</h2>
+    <div class="contact" style="margin-top:30px">
+      <div>
+        <div class="hours" id="hours" data-reveal></div>
+        <div class="soc" id="soc"></div>
+      </div>
+      <div data-reveal>
+        <div class="map" id="map"></div>
+        <div class="navs"><a class="btn" id="gmaps" target="_blank" rel="noopener">Google Maps</a><a class="btn line" id="waze" target="_blank" rel="noopener">Waze</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><img src="img/logo-cream.webp" alt="Otti Caffe"><div class="mini" id="footSoc"></div><span>© <span id="yr"></span> Otti Caffe · Săcălaz</span></div></footer>
+
+<a class="wa-float" data-wa target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp"><svg width="28" height="28" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.6-.4z"/></svg></a>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galerie foto">
+  <button class="lb lb-close" id="lbClose" aria-label="Închide">✕</button>
+  <button class="lb lb-prev" id="lbPrev" aria-label="Poza anterioară">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb lb-next" id="lbNext" aria-label="Poza următoare">›</button>
+</div>
+
+<script>
+/* ================== EDITEAZĂ DOAR AICI ================== */
+const CONFIG = {
+  whatsapp: '40774110265',          // 0774 110 265 – 40 + numărul fără 0 din față
+  address:  'Strada Doinei 6, 307370 Săcălaz',
+  lat: 45.7626022, lng: 21.1239547,
+  // program: [deschidere, închidere] sau null = închis. 0 = duminică ... 6 = sâmbătă
+  hours: { 1:['08:00','22:00'], 2:['08:00','22:00'], 3:['08:00','22:00'], 4:['08:00','22:00'], 5:['08:00','22:00'], 6:['09:00','22:00'], 0:['09:00','21:00'] },
+  instagram: '', facebook: '', tiktok: '',
+  menu: {
+    'Cafea': [
+      ['Espresso', 'scurt, intens', '[PREȚ]'], ['Cappuccino', 'cu spumă de lapte', '[PREȚ]'],
+      ['Latte', 'blând, cu mult lapte', '[PREȚ]'], ['Flat white', 'dublu espresso, lapte catifelat', '[PREȚ]'],
+      ['Frappé', 'rece, pentru zilele calde', '[PREȚ]'], ['Ciocolată caldă', '', '[PREȚ]']
+    ],
+    'Cocktailuri': [
+      ['Aperol Spritz', '', '[PREȚ]'], ['Hugo', '', '[PREȚ]'], ['Mojito', '', '[PREȚ]'], ['Cocktailul casei', '[de completat]', '[PREȚ]']
+    ],
+    'Deserturi': [
+      ['Cheesecake', '', '[PREȚ]'], ['Tiramisu', '', '[PREȚ]'], ['Prăjitura zilei', 'întreabă ce avem azi', '[PREȚ]']
+    ],
+    'Răcoritoare': [
+      ['Limonadă', 'clasică sau cu fructe', '[PREȚ]'], ['Fresh portocale', '', '[PREȚ]'], ['Apă plată / minerală', '', '[PREȚ]'], ['Ceai', 'mai multe arome', '[PREȚ]']
+    ]
+  },
+  // Poze: pune fișierele în folderul "poze". size: 'big', 'wide', 'tall' sau gol
+  gallery: [
+    // { src:'poze/1.jpg', caption:'Cappuccino', size:'big' },
+  ]
+};
+/* ======================================================== */
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const wa = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const DAYS = ['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = wa('Bună! Am o întrebare pentru Otti Caffe.'));
+  $('yr').textContent = new Date().getFullYear();
+  $('menuBtn').onclick = () => { const o = $('nav').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', o); };
+  $('nav').addEventListener('click', e => { if (e.target.closest('a')) { $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); } });
+
+  // program + deschis acum
+  const now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), th = CONFIG.hours[now.getDay()];
+  const open = th && nm >= toMin(th[0]) && nm < toMin(th[1]);
+  $('dot').classList.toggle('on', !!open);
+  $('statusTxt').textContent = open ? 'Deschis acum · până la ' + th[1] : (th && nm < toMin(th[0]) ? 'Deschidem azi la ' + th[0] : 'Închis acum');
+  $('hours').innerHTML = [1,2,3,4,5,6,0].map(d => { const h = CONFIG.hours[d];
+    return `<div class="row ${d === now.getDay() ? 'today' : ''}"><span>${DAYS[d]}</span><span>${h ? h[0] + ' – ' + h[1] : 'Închis'}</span></div>`; }).join('');
+
+  // meniu cu tab-uri
+  const cats = Object.keys(CONFIG.menu);
+  const showCat = i => {
+    [...$('tabs').children].forEach((b, j) => b.setAttribute('aria-selected', j === i));
+    $('menu').innerHTML = CONFIG.menu[cats[i]].map(([n, d, p]) =>
+      `<div class="dish"><div><span class="n">${esc(n)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</div><span class="p">${esc(p)} lei</span></div>`).join('');
+  };
+  $('tabs').innerHTML = cats.map((c, i) => `<button type="button" class="tab" role="tab" id="tab${i}">${esc(c)}</button>`).join('');
+  [...$('tabs').children].forEach((b, i) => b.onclick = () => showCat(i));
+  showCat(0);
+
+  // galerie + lightbox
+  const G = CONFIG.gallery;
+  $('gallery').innerHTML = G.length
+    ? G.map((g, i) => `<button type="button" class="g ${esc(g.size || '')}" data-i="${i}" aria-label="Deschide poza ${esc(g.caption || i + 1)}"><img src="${esc(g.src)}" alt="${esc(g.caption || 'Otti Caffe')}" loading="lazy">${g.caption ? `<span class="cap">${esc(g.caption)}</span>` : ''}</button>`).join('')
+    : [['Cappuccino','big'],['Desert',''],['Cafeneaua','tall'],['Cocktail',''],['Terasa','wide'],['Detalii','wide']]
+        .map(([c, s]) => `<div class="g ph ${s}"><img src="img/mark.webp" alt=""><b>${c}</b>Poză în curând</div>`).join('');
+  let li = 0;
+  const showLb = i => { li = (i + G.length) % G.length; $('lbImg').src = G[li].src; $('lbImg').alt = G[li].caption || ''; $('lbCap').textContent = G[li].caption || ''; };
+  $('gallery').addEventListener('click', e => { const t = e.target.closest('.g[data-i]'); if (!t) return; showLb(+t.dataset.i); $('lightbox').hidden = false; document.body.style.overflow = 'hidden'; $('lbClose').focus(); });
+  const closeLb = () => { $('lightbox').hidden = true; document.body.style.overflow = ''; };
+  $('lbClose').onclick = closeLb; $('lbPrev').onclick = () => showLb(li - 1); $('lbNext').onclick = () => showLb(li + 1);
+  $('lightbox').addEventListener('click', e => { if (e.target === $('lightbox') || e.target.tagName === 'FIGURE') closeLb(); });
+  document.addEventListener('keydown', e => { if ($('lightbox').hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') showLb(li - 1); if (e.key === 'ArrowRight') showLb(li + 1); });
+
+  // rezervare pe WhatsApp
+  const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $('rDate').min = iso(new Date()); $('rDate').value = iso(new Date());
+  $('resForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('rName').value.trim(), date = $('rDate').value, time = $('rTime').value;
+    if (name.length < 2) { $('rErr').textContent = 'Scrie-ți numele.'; $('rName').focus(); return; }
+    if (!date || !time) { $('rErr').textContent = 'Alege data și ora.'; return; }
+    const d = new Date(date + 'T00:00'), h = CONFIG.hours[d.getDay()];
+    if (!h || toMin(time) < toMin(h[0]) || toMin(time) > toMin(h[1]) - 30) { $('rErr').textContent = h ? `În ziua aleasă suntem deschiși între ${h[0]} și ${h[1]}.` : 'În ziua aleasă suntem închiși.'; return; }
+    $('rErr').textContent = '';
+    const dTxt = d.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const why = $('rWhy').value, note = $('rNote').value.trim();
+    const msg = `Bună! Aș vrea o rezervare la Otti Caffe:\n• ${dTxt}, ora ${time}\n• ${$('rPeople').value} persoane${why ? '\n• Ocazie: ' + why : ''}${note ? '\n• Mențiuni: ' + note : ''}\nNume: ${name}`;
+    window.open(wa(msg), '_blank', 'noopener');
+  });
+
+  // contact: hartă + navigare + social
+  const q = CONFIG.lat + ',' + CONFIG.lng;
+  $('map').innerHTML = `<iframe title="Hartă Otti Caffe, Săcălaz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&z=17&output=embed"></iframe>
+    <span class="pin" aria-hidden="true"></span>
+    <div class="map-card" aria-hidden="true"><img src="img/logo.webp" alt=""><div><b>Otti Caffe</b><span>${esc(CONFIG.address)}</span></div></div>`;
+  $('gmaps').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+  $('waze').href = `https://waze.com/ul?ll=${q}&navigate=yes`;
+  const IC = {
+    Instagram: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    Facebook: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.2c-.4-.1-1.6-.2-2.9-.2-2.9 0-4.6 1.7-4.6 4.8v1.7H6.6V12h2.9v10h4.5V12h2.9l.5-3.5H14z"/></svg>',
+    TikTok: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.4 6.3V8.6a8.2 8.2 0 0 0 4.4 1.3V6.5a4.8 4.8 0 0 1-4.4-4.5z"/></svg>'
+  };
+  const S = [['Instagram', CONFIG.instagram], ['Facebook', CONFIG.facebook], ['TikTok', CONFIG.tiktok]];
+  const href = u => u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#contact"';
+  $('soc').innerHTML = S.map(([n, u]) => `<a ${href(u)}><span class="ic">${IC[n]}</span>${n}</a>`).join('');
+  $('footSoc').innerHTML = S.map(([n, u]) => `<a ${href(u)} aria-label="${n}">${IC[n]}</a>`).join('');
+
+  // animații la derulare
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mark = (els, st) => els.forEach((el, i) => { el.setAttribute('data-reveal', ''); if (st) el.style.setProperty('--d', (i * st).toFixed(2) + 's'); });
+  mark([...document.querySelectorAll('.section > .kicker, .section > h2, .section > .lead, .wrap.section > .kicker, .wrap.section > h2')]);
+  mark([...document.querySelectorAll('#gallery > *')], .07);
+  mark([...document.querySelectorAll('#soc a')], .07);
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  } else document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('in'));
+  const hdr = $('header');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 10), { passive: true });
+}
+</script>
+</body>
+</html>
